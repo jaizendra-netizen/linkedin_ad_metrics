@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>linkedinadmetrics | OneGTMLab</title>
+<meta name="description" content="Elixir library and Mix task: CTR, CPC, CPM, cost per lead and click-to-lead rate per campaign from impressions, clicks, spend and leads.">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1>linkedin_ad_metrics</h1>
+<p>Elixir library and Mix task. Give it a CSV of ad campaign totals (impressions, clicks, spend, leads) and it prints, for every campaign and for the total, the click-through rate, cost per click, cost per thousand impressions, cost per lead and click-to-lead rate.</p>
+<p>Formulas: CTR % = clicks / impressions * 100, CPC = spend / clicks, CPM = spend / impressions * 1000, CPL = spend / leads, click-to-lead % = leads / clicks * 100. Any ratio with a zero denominator prints n/a. Money (no currency symbol) and percentages are shown to 2 decimals, rounded half up; the arithmetic is exact, with no floating point drift. The total line sums the columns and then computes the ratios, it does not average the campaign ratios. Impressions, clicks and leads must be non-negative whole numbers and spend a non-negative number such as 480 or 480.50. A campaign with more clicks than impressions, a bad number, missing columns or a missing file stops the run with an error naming the line (and the campaign) and a non-zero exit.</p>
+<p>Part of the <a href="https://www.onegtmlab.dev">OneGTMLab</a> free GTM tools. Background on the idea: <a href="https://www.onegtmlab.dev/glossary/linkedin-ads">LinkedIn ads</a>.</p>
+<h2>Install</h2>
+<pre class="notranslate"><code class="notranslate">{:linkedin_ad_metrics, "~&gt; 1.0"}   # in mix.exs deps
+</code></pre>
+<h2>Use</h2>
+<p>CSV columns: campaign, impressions, clicks, spend, leads.</p>
+<pre class="notranslate"><code class="notranslate">$ mix linkedin_ad_metrics sample.csv
+campaign    impressions  clicks    spend  leads  CTR %   CPC    CPM     CPL  click-to-lead %
+Campaign A        12000      96   480.00      6   0.80  5.00  40.00   80.00             6.25
+Campaign B         8000      40   260.50      0   0.50  6.51  32.56     n/a             0.00
+Campaign C        25000     300  1350.75     15   1.20  4.50  54.03   90.05             5.00
+Campaign D         3000       0    45.00      0   0.00   n/a  15.00     n/a              n/a
+--------------------------------------------------------------------------------------------
+Total             48000     436  2136.25     21   0.91  4.90  44.51  101.73             4.82
+</code></pre>
+<h2>Test</h2>
+<pre class="notranslate"><code class="notranslate">mix test
+</code></pre>
+<p>Offline, no network calls, no dependencies beyond the language runtime. MIT licensed.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/linkedin_ad_metrics">github.com/jaizendra-netizen/linkedin_ad_metrics</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>

@@ -1,0 +1,10 @@
+{
+  "name": "linkedinadmetrics",
+  "description": "Elixir library and Mix task: CTR, CPC, CPM, cost per lead and click-to-lead rate per campaign from impressions, clicks, spend and leads.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}
